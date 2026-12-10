@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 フロントエンドカンファレンス名古屋 2027 の公式Webサイト。LP1枚構成の静的サイトで、GitHub Pagesでホスティング。
 
-- 本番URL: https://nagoya.fec.or.jp/2027/（ルート `/` は `/2026/` へリダイレクト）
+- 本番URL: https://nagoya.fec.or.jp/2027/（ルート `/` は `/2027/` へリダイレクト）
 - イベント日: 未定
 - 会場: 未定
 
@@ -29,7 +29,7 @@ bun run check        # Biome lint / format（自動修正）
 
 ## Architecture
 
-- `index.html` - ルートのリダイレクト専用ページ（`/2026/` へ転送）
+- `index.html` - ルートのリダイレクト専用ページ（`/2027/` へ転送）
 - `2027/index.html` - サイト本体（LP1枚構成）
 - `2027/src/input.css` - Tailwind CSS入力ファイル（`@import "tailwindcss"` + `@theme` によるカスタムテーマ定義）
 - `2027/style.css` - Tailwind CLIが生成する出力CSS（git管理対象、直接編集不可）
@@ -37,7 +37,7 @@ bun run check        # Biome lint / format（自動修正）
   - `2027/assets/staff-icon/` - スタッフアイコン画像。ファイル名は各スタッフのTwitter IDに対応。ただし `info.gyuh.ooo` のアイコンのみ外部URL直接参照
 - `server.js` - Bun製の開発用静的ファイルサーバー（port 3000、起動時にブラウザを自動オープン）
 - `2027/src/location-map.js` - Google Maps APIを使った経路マップの描画スクリプト
-- `2027/src/tracking.js` - GTMの`dataLayer`にクリックイベントをpushするスクリプト（JOBボード・スポンサー・SNS）。GA4への送信設定はGTM側で行う
+- `2027/src/tracking.js` - GTMの`dataLayer`にクリックイベントをpushするスクリプト（スポンサー・SNS）。GA4への送信設定はGTM側で行う
 - `biome.json` - Biome設定（インデント: タブ、クォート: ダブル、recommended rules、Tailwindディレクティブ対応）
 - `lefthook.yml` - pre-commit: Biome check、post-merge: bun.lock変更時に自動 `bun install`
 
@@ -49,8 +49,8 @@ bun run check        # Biome lint / format（自動修正）
 4. TIMETABLE - タイムテーブルリンク（Fortee）
 5. LINKS - 公式X、公式note
 6. LOCATION - 会場アクセス情報
-7. SPONSORS - スポンサー一覧（Platinum/Gold/Silver/Bronze）
-8. JOB BOARD - 求人情報（スポンサープラン順: Platinum → Gold → Silver → Bronze）
+7. SPONSORS - スポンサー一覧（募集前は「COMING SOON」のみ表示）
+8. MEMBER - オーガナイザー一覧
 9. Footer - リンク、コピーライト
 
 ## Theme
@@ -85,10 +85,8 @@ bun run check        # Biome lint / format（自動修正）
 - Google Tag Manager（コンテナID: `GTM-KHH5F9LR`）を `2027/index.html` の `<head>` と `<body>` 直後に設置済み。GA4への送信設定はGTM側で行う
 - トラッキングスクリプトは `2027/src/tracking.js` にまとめて管理し、イベントは `dataLayer` に push する
 - 各セクションのリンククリックを以下のイベントで計測:
-  - JOBボード: `job_board_click`（パラメータ: `company`）→ `<a data-job-board-company="<company名>">`
-    - `company` の値: `kaonavi` / `leaner` / `prtimes` / `cocorodzashi` / `chot` / `codecast` / `reiwatravel`
   - スポンサー: `sponsor_click`（パラメータ: `company`）→ `<a data-sponsor-company="<company名>">`
-    - `company` の値: `kaonavi` / `stmn` / `leaner` / `prtimes` / `kokorozashi` / `chot` / `codecast` / `reiwatravel` / `local_tech` / `tskaigi`
+    - `company` の値はスポンサー掲載時に`data-sponsor-company`へ設定した会社名
   - SNS: `sns_click`（パラメータ: `platform`）→ `<a data-sns-platform="<platform名>">`
     - `platform` の値: `x` / `note`
 
